@@ -1,10 +1,12 @@
 (ns global-growth.web
+  (:gen-class)
   (:require [global-growth.core :as api]
             [compojure.core :refer [defroutes GET]]
             [compojure.handler :refer [site]]
             [hiccup.core :as hiccup]
             [hiccup.page :as page]
             [hiccup.form :as form]
+            [ring.adapter.jetty :refer [run-jetty]]
             [ring.middleware.resource :refer [wrap-resource]]))
 
 ;; WEB APP
@@ -100,3 +102,7 @@
     (view-indicators indicator1 indicator2 year)))
 
 (def handler (-> (site main-routes) (wrap-resource "public")))
+
+(defn -main []
+  (run-jetty handler {:port 3000 :join? false}))
+

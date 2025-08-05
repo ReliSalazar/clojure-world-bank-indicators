@@ -10,6 +10,8 @@
                  [compojure "1.1.6"]
                  [hiccup "1.0.4"]]
   :plugins [[lein-ring "0.12.6"]]
+  :main global-growth.web
   :ring {:handler global-growth.web/handler}
-  :main ^:skip-aot global-growth.core
+  :uberjar-name "global-growth-standalone.jar"
+  ;; :main ^:skip-aot global-growth.core 
   :target-path "target/%s")
